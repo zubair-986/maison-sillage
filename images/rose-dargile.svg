@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Rose d'Argile fragrance flacon on warm clay-toned travertine">
+  <defs>
+    <linearGradient id="bg-ra" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2EAE3"/>
+      <stop offset="100%" stop-color="#E2D3C8"/>
+    </linearGradient>
+    <linearGradient id="stone-ra" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E5D5C8"/>
+      <stop offset="100%" stop-color="#CCB7A6"/>
+    </linearGradient>
+    <linearGradient id="juice-ra" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DFB9A9" stop-opacity="0.72"/>
+      <stop offset="60%" stop-color="#C7927E" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#AA715C" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="cap-ra" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#765B43"/>
+      <stop offset="35%" stop-color="#B99978"/>
+      <stop offset="100%" stop-color="#584331"/>
+    </linearGradient>
+    <radialGradient id="shadow-ra" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#35241D" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#35241D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-ra)"/>
+  <circle cx="190" cy="180" r="240" fill="#FAF5F0" opacity="0.4"/>
+  <rect x="0" y="452" width="800" height="148" fill="url(#stone-ra)"/>
+  <line x1="0" y1="452" x2="800" y2="452" stroke="#BFA897" stroke-width="1.5"/>
+  <ellipse cx="400" cy="458" rx="140" ry="18" fill="url(#shadow-ra)"/>
+  <g transform="translate(295,120)">
+    <rect x="74" y="0" width="62" height="58" rx="31" fill="url(#cap-ra)"/>
+    <rect x="88" y="54" width="34" height="16" fill="#9E7E5F"/>
+    <rect x="20" y="70" width="170" height="266" rx="44" fill="#FCF9F5" fill-opacity="0.52" stroke="#AE988A" stroke-width="1.5"/>
+    <rect x="30" y="84" width="150" height="236" rx="34" fill="url(#juice-ra)"/>
+    <rect x="38" y="96" width="12" height="210" rx="6" fill="#FFFFFF" opacity="0.4"/>
+    <rect x="52" y="140" width="106" height="124" rx="2" fill="#FAF5EE" stroke="#D9C8BA" stroke-width="1"/>
+    <text x="105" y="176" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" letter-spacing="2.2" fill="#7B6148">MAISON SILLAGE</text>
+    <line x1="78" y1="188" x2="132" y2="188" stroke="#CBB7A6" stroke-width="0.8"/>
+    <text x="105" y="213" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#1F1D1A">Rose</text>
+    <text x="105" y="232" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#1F1D1A">d’Argile</text>
+    <text x="105" y="253" text-anchor="middle" font-family="sans-serif" font-size="8" letter-spacing="1.4" fill="#6F6559">EAU DE PARFUM</text>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Bergamote Sèche fragrance flacon in sunlit studio">
+  <defs>
+    <linearGradient id="bg-bs" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6F1E6"/>
+      <stop offset="100%" stop-color="#E5DCCB"/>
+    </linearGradient>
+    <linearGradient id="stone-bs" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAE1D0"/>
+      <stop offset="100%" stop-color="#D2C5AE"/>
+    </linearGradient>
+    <linearGradient id="juice-bs" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFE0AA" stop-opacity="0.72"/>
+      <stop offset="60%" stop-color="#DEC67B" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#C5A956" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="cap-bs" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#766045"/>
+      <stop offset="40%" stop-color="#BEA277"/>
+      <stop offset="100%" stop-color="#5B4833"/>
+    </linearGradient>
+    <radialGradient id="shadow-bs" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2E261B" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#2E261B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-bs)"/>
+  <polygon points="0,0 440,0 240,452 0,452" fill="#FFFDF8" opacity="0.48"/>
+  <rect x="0" y="452" width="800" height="148" fill="url(#stone-bs)"/>
+  <line x1="0" y1="452" x2="800" y2="452" stroke="#C5B79F" stroke-width="1.5"/>
+  <ellipse cx="400" cy="458" rx="130" ry="17" fill="url(#shadow-bs)"/>
+  <g transform="translate(314,98)">
+    <rect x="54" y="0" width="64" height="54" rx="2" fill="url(#cap-bs)"/>
+    <rect x="70" y="54" width="32" height="16" fill="#A68B64"/>
+    <rect x="20" y="70" width="132" height="288" rx="8" fill="#FDFBF6" fill-opacity="0.54" stroke="#B2A48E" stroke-width="1.5"/>
+    <rect x="28" y="84" width="116" height="256" rx="4" fill="url(#juice-bs)"/>
+    <line x1="56" y1="84" x2="56" y2="340" stroke="#FFFFFF" stroke-width="1.5" opacity="0.35"/>
+    <line x1="86" y1="84" x2="86" y2="340" stroke="#FFFFFF" stroke-width="1.2" opacity="0.22"/>
+    <line x1="116" y1="84" x2="116" y2="340" stroke="#FFFFFF" stroke-width="1.2" opacity="0.22"/>
+    <rect x="38" y="150" width="96" height="122" rx="2" fill="#FAF6EE" stroke="#DDD1BC" stroke-width="1"/>
+    <text x="86" y="184" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" letter-spacing="2.2" fill="#7B6148">MAISON SILLAGE</text>
+    <line x1="62" y1="196" x2="110" y2="196" stroke="#C5B59F" stroke-width="0.8"/>
+    <text x="86" y="220" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1F1D1A">Bergamote</text>
+    <text x="86" y="239" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1F1D1A">Sèche</text>
+    <text x="86" y="260" text-anchor="middle" font-family="sans-serif" font-size="8" letter-spacing="1.4" fill="#6F6559">EAU DE COLOGNE</text>
+  </g>
+</svg>

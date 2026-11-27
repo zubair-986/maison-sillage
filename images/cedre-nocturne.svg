@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Cèdre Nocturne fragrance flacon on warm travertine plinth">
+  <defs>
+    <linearGradient id="bg-cn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ECE5D8"/>
+      <stop offset="60%" stop-color="#E2D8C7"/>
+      <stop offset="100%" stop-color="#D4C7B2"/>
+    </linearGradient>
+    <linearGradient id="stone-cn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DFD4C1"/>
+      <stop offset="100%" stop-color="#C9B99F"/>
+    </linearGradient>
+    <linearGradient id="glass-cn" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4B3E31" stop-opacity="0.92"/>
+      <stop offset="25%" stop-color="#69533D" stop-opacity="0.88"/>
+      <stop offset="75%" stop-color="#3C2F23" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#282018" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="cap-cn" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5B4631"/>
+      <stop offset="35%" stop-color="#9A7B56"/>
+      <stop offset="65%" stop-color="#6D543B"/>
+      <stop offset="100%" stop-color="#3E2F20"/>
+    </linearGradient>
+    <radialGradient id="shadow-cn" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2D241B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#2D241B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-cn)"/>
+  <polygon points="0,0 320,0 180,600 0,600" fill="#F6F1E8" opacity="0.38"/>
+  <rect x="0" y="455" width="800" height="145" fill="url(#stone-cn)"/>
+  <line x1="0" y1="455" x2="800" y2="455" stroke="#B9A78C" stroke-width="1.5"/>
+  <ellipse cx="415" cy="462" rx="145" ry="20" fill="url(#shadow-cn)"/>
+  <g transform="translate(298,125)">
+    <rect x="70" y="0" width="64" height="62" rx="4" fill="url(#cap-cn)"/>
+    <line x1="70" y1="54" x2="134" y2="54" stroke="#2D2217" stroke-width="1" opacity="0.45"/>
+    <rect x="85" y="62" width="34" height="14" fill="#8D704F"/>
+    <rect x="18" y="76" width="168" height="260" rx="14" fill="#F9F6F0" fill-opacity="0.35" stroke="#9B8974" stroke-width="1.5"/>
+    <rect x="26" y="88" width="152" height="232" rx="9" fill="url(#glass-cn)"/>
+    <rect x="31" y="92" width="12" height="222" rx="6" fill="#FFFFFF" opacity="0.22"/>
+    <rect x="160" y="92" width="8" height="222" rx="4" fill="#FFFFFF" opacity="0.1"/>
+    <rect x="48" y="138" width="108" height="128" rx="2" fill="#F7F2E8" stroke="#D5C8B4" stroke-width="1"/>
+    <text x="102" y="176" text-anchor="middle" font-family="Georgia, serif" font-size="10" letter-spacing="2.4" fill="#7B6148">MAISON SILLAGE</text>
+    <line x1="74" y1="188" x2="130" y2="188" stroke="#C5B59F" stroke-width="0.8"/>
+    <text x="102" y="213" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#1F1D1A">Cèdre</text>
+    <text x="102" y="232" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#1F1D1A">Nocturne</text>
+    <text x="102" y="254" text-anchor="middle" font-family="sans-serif" font-size="8.5" letter-spacing="1.4" fill="#6F6559">EXTRAIT DE PARFUM</text>
+  </g>
+</svg>

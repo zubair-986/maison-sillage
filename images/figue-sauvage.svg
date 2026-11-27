@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Figue Sauvage fragrance flacon with botanical fig leaf linework">
+  <defs>
+    <linearGradient id="bg-fs" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2ECE2"/>
+      <stop offset="100%" stop-color="#DFD6C5"/>
+    </linearGradient>
+    <linearGradient id="stone-fs" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E7DEC9"/>
+      <stop offset="100%" stop-color="#CFC2AA"/>
+    </linearGradient>
+    <linearGradient id="juice-fs" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#B9C49B" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#96A678" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#76855A" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="cap-fs" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6A563E"/>
+      <stop offset="40%" stop-color="#AE926B"/>
+      <stop offset="100%" stop-color="#4E3F2D"/>
+    </linearGradient>
+    <radialGradient id="shadow-fs" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2D281E" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#2D281E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-fs)"/>
+  <polygon points="480,0 800,0 800,450 310,450" fill="#FAF6EE" opacity="0.45"/>
+  <rect x="0" y="450" width="800" height="150" fill="url(#stone-fs)"/>
+  <line x1="0" y1="450" x2="800" y2="450" stroke="#BEB199" stroke-width="1.5"/>
+  <path d="M565,450 C585,402 630,388 670,404 C645,432 612,448 565,450 Z" fill="#8C9970" opacity="0.45"/>
+  <path d="M565,450 C605,432 642,418 666,405" fill="none" stroke="#5A6644" stroke-width="1.2" opacity="0.6"/>
+  <ellipse cx="400" cy="456" rx="135" ry="18" fill="url(#shadow-fs)"/>
+  <g transform="translate(310,104)">
+    <rect x="58" y="0" width="64" height="58" rx="3" fill="url(#cap-fs)"/>
+    <rect x="74" y="58" width="32" height="16" fill="#9E825E"/>
+    <path d="M22,94 Q22,74 44,74 L136,74 Q158,74 158,94 L158,334 Q158,350 142,350 L38,350 Q22,350 22,334 Z" fill="#FBF9F4" fill-opacity="0.52" stroke="#A79985" stroke-width="1.5"/>
+    <path d="M30,104 Q30,90 44,90 L136,90 Q150,90 150,104 L150,324 Q150,334 140,334 L40,334 Q30,334 30,324 Z" fill="url(#juice-fs)"/>
+    <rect x="36" y="98" width="11" height="226" rx="5" fill="#FFFFFF" opacity="0.42"/>
+    <rect x="44" y="148" width="92" height="122" rx="2" fill="#FAF6EE" stroke="#D7CBB8" stroke-width="1"/>
+    <text x="90" y="182" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" letter-spacing="2.2" fill="#7B6148">MAISON SILLAGE</text>
+    <line x1="65" y1="194" x2="115" y2="194" stroke="#C5B59F" stroke-width="0.8"/>
+    <text x="90" y="219" text-anchor="middle" font-family="Georgia, serif" font-size="14.5" fill="#1F1D1A">Figue</text>
+    <text x="90" y="238" text-anchor="middle" font-family="Georgia, serif" font-size="14.5" fill="#1F1D1A">Sauvage</text>
+    <text x="90" y="259" text-anchor="middle" font-family="sans-serif" font-size="8" letter-spacing="1.4" fill="#6F6559">EAU DE TOILETTE</text>
+  </g>
+</svg>

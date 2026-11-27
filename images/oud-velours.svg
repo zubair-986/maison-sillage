@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Oud Velours dark resinous glass flacon on walnut and stone">
+  <defs>
+    <linearGradient id="bg-ov" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E7DFD2"/>
+      <stop offset="100%" stop-color="#CEC1AD"/>
+    </linearGradient>
+    <linearGradient id="stone-ov" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D8C9B5"/>
+      <stop offset="100%" stop-color="#B9A58C"/>
+    </linearGradient>
+    <linearGradient id="juice-ov" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3A261A" stop-opacity="0.94"/>
+      <stop offset="35%" stop-color="#5A3924" stop-opacity="0.9"/>
+      <stop offset="75%" stop-color="#2D1D14" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#1E130D" stop-opacity="0.97"/>
+    </linearGradient>
+    <linearGradient id="cap-ov" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4A3828"/>
+      <stop offset="40%" stop-color="#8A6A4B"/>
+      <stop offset="100%" stop-color="#2F2318"/>
+    </linearGradient>
+    <radialGradient id="shadow-ov" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1E150F" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#1E150F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-ov)"/>
+  <polygon points="400,0 800,0 800,455 240,455" fill="#F4EDE2" opacity="0.32"/>
+  <rect x="0" y="455" width="800" height="145" fill="url(#stone-ov)"/>
+  <line x1="0" y1="455" x2="800" y2="455" stroke="#A89378" stroke-width="1.5"/>
+  <ellipse cx="400" cy="462" rx="150" ry="20" fill="url(#shadow-ov)"/>
+  <g transform="translate(290,122)">
+    <rect x="68" y="0" width="84" height="58" rx="4" fill="url(#cap-ov)"/>
+    <rect x="92" y="58" width="36" height="14" fill="#6F543B"/>
+    <rect x="16" y="72" width="188" height="264" rx="10" fill="#F2ECE2" fill-opacity="0.28" stroke="#8C7B66" stroke-width="1.5"/>
+    <rect x="26" y="84" width="168" height="236" rx="6" fill="url(#juice-ov)"/>
+    <rect x="32" y="90" width="14" height="224" rx="5" fill="#FFFFFF" opacity="0.18"/>
+    <rect x="54" y="136" width="112" height="130" rx="2" fill="#F6F1E7" stroke="#CBBCA7" stroke-width="1"/>
+    <text x="110" y="174" text-anchor="middle" font-family="Georgia, serif" font-size="10" letter-spacing="2.4" fill="#7B6148">MAISON SILLAGE</text>
+    <line x1="80" y1="186" x2="140" y2="186" stroke="#C5B59F" stroke-width="0.8"/>
+    <text x="110" y="212" text-anchor="middle" font-family="Georgia, serif" font-size="15.5" fill="#1F1D1A">Oud</text>
+    <text x="110" y="232" text-anchor="middle" font-family="Georgia, serif" font-size="15.5" fill="#1F1D1A">Velours</text>
+    <text x="110" y="254" text-anchor="middle" font-family="sans-serif" font-size="8.5" letter-spacing="1.4" fill="#6F6559">EXTRAIT DE PARFUM</text>
+  </g>
+</svg>

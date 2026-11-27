@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Tubéreuse Nuit frosted pearl glass flacon">
+  <defs>
+    <linearGradient id="bg-tn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFEBE3"/>
+      <stop offset="100%" stop-color="#DDD5C9"/>
+    </linearGradient>
+    <linearGradient id="stone-tn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E4DDD1"/>
+      <stop offset="100%" stop-color="#CAC0B0"/>
+    </linearGradient>
+    <linearGradient id="juice-tn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFE6D5" stop-opacity="0.82"/>
+      <stop offset="60%" stop-color="#DED0BA" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#C8B69A" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="cap-tn" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6A5642"/>
+      <stop offset="40%" stop-color="#B09373"/>
+      <stop offset="100%" stop-color="#4B3C2D"/>
+    </linearGradient>
+    <radialGradient id="shadow-tn" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2D2720" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#2D2720" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-tn)"/>
+  <circle cx="580" cy="200" r="220" fill="#FAF7F1" opacity="0.45"/>
+  <rect x="0" y="452" width="800" height="148" fill="url(#stone-tn)"/>
+  <line x1="0" y1="452" x2="800" y2="452" stroke="#BDB2A0" stroke-width="1.5"/>
+  <ellipse cx="400" cy="458" rx="132" ry="18" fill="url(#shadow-tn)"/>
+  <g transform="translate(304,116)">
+    <rect x="64" y="0" width="64" height="58" rx="3" fill="url(#cap-tn)"/>
+    <rect x="80" y="58" width="32" height="16" fill="#9A7E5E"/>
+    <rect x="18" y="74" width="156" height="268" rx="28" fill="#FCF9F4" fill-opacity="0.6" stroke="#ABA090" stroke-width="1.5"/>
+    <rect x="28" y="88" width="136" height="236" rx="22" fill="url(#juice-tn)"/>
+    <rect x="35" y="98" width="12" height="214" rx="6" fill="#FFFFFF" opacity="0.52"/>
+    <rect x="46" y="142" width="100" height="122" rx="2" fill="#FAF6EE" stroke="#D7CBB8" stroke-width="1"/>
+    <text x="96" y="176" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" letter-spacing="2.2" fill="#7B6148">MAISON SILLAGE</text>
+    <line x1="70" y1="188" x2="122" y2="188" stroke="#C5B59F" stroke-width="0.8"/>
+    <text x="96" y="213" text-anchor="middle" font-family="Georgia, serif" font-size="14.5" fill="#1F1D1A">Tubéreuse</text>
+    <text x="96" y="232" text-anchor="middle" font-family="Georgia, serif" font-size="14.5" fill="#1F1D1A">Nuit</text>
+    <text x="96" y="253" text-anchor="middle" font-family="sans-serif" font-size="8" letter-spacing="1.4" fill="#6F6559">EAU DE PARFUM</text>
+  </g>
+</svg>
