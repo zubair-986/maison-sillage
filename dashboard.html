@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Dashboard — Maison Sillage</title>
+    <meta
+      name="description"
+      content="View the Maison Sillage demo account profile, saved fragrances, and sample order history."
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="dashboard">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-wordmark">Maison Sillage</a>
+
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="shop.html" class="nav-link">Shop</a>
+          <a href="dashboard.html" class="nav-link" aria-current="page">My Dashboard</a>
+          <a href="signin.html" class="nav-link" data-auth-link>Sign In</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="cart.html" class="bag-button tabular-nums" data-bag-count>Bag (0)</a>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="mobile-menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="Open navigation menu"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobile-drawer">
+        <nav class="mobile-nav-list" aria-label="Mobile">
+          <a href="index.html" class="mobile-nav-link">Home</a>
+          <a href="shop.html" class="mobile-nav-link">Shop</a>
+          <a href="dashboard.html" class="mobile-nav-link">My Dashboard</a>
+          <a href="signin.html" class="mobile-nav-link" data-auth-link>Sign In</a>
+          <a href="cart.html" class="mobile-nav-link" data-bag-count>Bag (0)</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <div class="container">
+          <span class="section-kicker">Demo Account</span>
+          <h1>My Dashboard</h1>
+          <p class="section-lead">
+            Simulated collector view using browser storage for non-sensitive demo favourites, sample orders, and session state.
+          </p>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container">
+          <div id="dashboard-signed-out" class="empty-state" hidden>
+            <span class="section-kicker">Demo Account</span>
+            <h3>No demo session is currently active</h3>
+            <p>
+              Sign in with the public demo account on the sign-in page to view the sample collector profile, saved fragrances, and sample order history.
+            </p>
+            <a href="signin.html" class="btn btn-primary">Go to Demo Sign In</a>
+          </div>
+
+          <div id="dashboard-signed-in" hidden>
+            <div class="dashboard-grid">
+              <aside class="profile-card" aria-label="Demo collector profile">
+                <span class="section-kicker">Demo Account Profile</span>
+                <h2 id="profile-name" style="font-size:1.65rem;">Claire Beaumont</h2>
+                <div class="profile-list">
+                  <div>
+                    <span class="profile-row-label">Demo Handle</span>
+                    <span class="profile-row-value" id="profile-handle">claire.atelier</span>
+                  </div>
+                  <div>
+                    <span class="profile-row-label">Collector Since</span>
+                    <span class="profile-row-value" id="profile-since">October 2024</span>
+                  </div>
+                  <div>
+                    <span class="profile-row-label">Preferred Families</span>
+                    <span class="profile-row-value" id="profile-families">Woody · Amber · Iris</span>
+                  </div>
+                  <div>
+                    <span class="profile-row-label">Atelier Boutique</span>
+                    <span class="profile-row-value" id="profile-atelier">Paris — Rue des Francs-Bourgeois</span>
+                  </div>
+                </div>
+                <p style="font-size:0.8125rem;color:var(--text-muted);margin-bottom:1.25rem;">
+                  This view is a client-side demonstration and is not a protected private account.
+                </p>
+                <button type="button" class="btn btn-secondary" id="dashboard-signout-btn" style="width:100%;">
+                  Sign Out
+                </button>
+              </aside>
+
+              <div>
+                <div class="dashboard-section">
+                  <div class="section-header" style="margin-bottom:1.5rem;">
+                    <div>
+                      <span class="section-kicker">Shortlist</span>
+                      <h2>Saved Perfumes</h2>
+                    </div>
+                    <a href="shop.html" class="btn btn-secondary btn-sm">Add More from Shop</a>
+                  </div>
+                  <div class="product-grid" id="dashboard-saved-grid"></div>
+                </div>
+
+                <div class="dashboard-section">
+                  <div class="section-header" style="margin-bottom:1.5rem;">
+                    <div>
+                      <span class="section-kicker">Demo Checkout Records</span>
+                      <h2>Sample Order History</h2>
+                    </div>
+                    <a href="cart.html" class="btn btn-secondary btn-sm">Open Bag</a>
+                  </div>
+                  <div id="dashboard-orders-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-heading">Maison Sillage</div>
+            <p style="font-size:0.875rem;max-width:36ch;margin:0;">
+              Independent botanical parfumerie offering twelve small-batch fragrances in 50 ml and 100 ml flint glass flacons.
+            </p>
+          </div>
+          <div>
+            <div class="footer-heading">Boutique</div>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="shop.html">Shop All 12 Perfumes</a></li>
+              <li><a href="cart.html">Shopping Bag</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-heading">Demo Account</div>
+            <ul class="footer-links">
+              <li><a href="signin.html">Sign In (Demo Account)</a></li>
+              <li><a href="dashboard.html">My Dashboard</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Maison Sillage · Fictional Boutique Demonstration</span>
+          <span>All prices shown in EUR (€)</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/perfumes.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

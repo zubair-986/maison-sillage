@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo Account Sign In — Maison Sillage</title>
+    <meta
+      name="description"
+      content="Sign in with the public fictional Maison Sillage demo account to view saved fragrances and sample order history."
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="signin">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-wordmark">Maison Sillage</a>
+
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="shop.html" class="nav-link">Shop</a>
+          <a href="dashboard.html" class="nav-link">My Dashboard</a>
+          <a href="signin.html" class="nav-link" data-auth-link aria-current="page">Sign In</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="cart.html" class="bag-button tabular-nums" data-bag-count>Bag (0)</a>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="mobile-menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="Open navigation menu"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobile-drawer">
+        <nav class="mobile-nav-list" aria-label="Mobile">
+          <a href="index.html" class="mobile-nav-link">Home</a>
+          <a href="shop.html" class="mobile-nav-link">Shop</a>
+          <a href="dashboard.html" class="mobile-nav-link">My Dashboard</a>
+          <a href="signin.html" class="mobile-nav-link" data-auth-link>Sign In</a>
+          <a href="cart.html" class="mobile-nav-link" data-bag-count>Bag (0)</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <div class="auth-wrap">
+            <div class="auth-card">
+              <span class="section-kicker">Demo Account</span>
+              <h1 style="font-size:2rem;margin-bottom:0.6rem;">Sign in to My Dashboard</h1>
+              <p style="font-size:0.9375rem;margin-bottom:1.5rem;">
+                This is a client-side <strong>Demo account</strong> preview. Please use the public fictional credentials below rather than a real personal password.
+              </p>
+
+              <div id="signin-error" class="alert-box alert-error" hidden role="alert"></div>
+
+              <form id="demo-signin-form" novalidate>
+                <div class="form-field">
+                  <label for="demo-username">Demo Username</label>
+                  <input
+                    type="text"
+                    id="demo-username"
+                    name="username"
+                    class="input-control"
+                    autocomplete="off"
+                    placeholder="claire.atelier"
+                    required
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label for="demo-password">Demo Password</label>
+                  <input
+                    type="password"
+                    id="demo-password"
+                    name="password"
+                    class="input-control"
+                    autocomplete="off"
+                    placeholder="Enter public demo password"
+                    required
+                  />
+                </div>
+
+                <div style="display:grid;gap:0.75rem;margin-top:1.35rem;">
+                  <button type="submit" class="btn btn-primary">Sign In with Demo Account</button>
+                  <button type="button" class="btn btn-secondary" id="fill-demo-credentials">
+                    Use Public Demo Credentials
+                  </button>
+                </div>
+              </form>
+
+              <div class="credentials-box">
+                <strong style="display:block;margin-bottom:0.45rem;">Public Demo Account Details</strong>
+                <div class="credentials-row">
+                  <span>Username</span>
+                  <code id="public-demo-user">claire.atelier</code>
+                </div>
+                <div class="credentials-row">
+                  <span>Password</span>
+                  <code id="public-demo-pass">sillage-demo-2026</code>
+                </div>
+                <p style="font-size:0.8125rem;margin:0.75rem 0 0;color:var(--text-muted);">
+                  Passwords are never saved to browser storage. Only a non-sensitive demo session flag, saved perfumes, cart items, and sample orders are stored locally.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-heading">Maison Sillage</div>
+            <p style="font-size:0.875rem;max-width:36ch;margin:0;">
+              Independent botanical parfumerie offering twelve small-batch fragrances in 50 ml and 100 ml flint glass flacons.
+            </p>
+          </div>
+          <div>
+            <div class="footer-heading">Boutique</div>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="shop.html">Shop All 12 Perfumes</a></li>
+              <li><a href="cart.html">Shopping Bag</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-heading">Demo Account</div>
+            <ul class="footer-links">
+              <li><a href="signin.html">Sign In (Demo Account)</a></li>
+              <li><a href="dashboard.html">My Dashboard</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Maison Sillage · Fictional Boutique Demonstration</span>
+          <span>All prices shown in EUR (€)</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/perfumes.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

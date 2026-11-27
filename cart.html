@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Bag — Maison Sillage</title>
+    <meta
+      name="description"
+      content="Review your Maison Sillage bag items, adjust quantities, and generate a sample demo order confirmation."
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="cart">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-wordmark">Maison Sillage</a>
+
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="shop.html" class="nav-link">Shop</a>
+          <a href="dashboard.html" class="nav-link">My Dashboard</a>
+          <a href="signin.html" class="nav-link" data-auth-link>Sign In</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="cart.html" class="bag-button tabular-nums" data-bag-count aria-current="page">Bag (0)</a>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="mobile-menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="Open navigation menu"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobile-drawer">
+        <nav class="mobile-nav-list" aria-label="Mobile">
+          <a href="index.html" class="mobile-nav-link">Home</a>
+          <a href="shop.html" class="mobile-nav-link">Shop</a>
+          <a href="dashboard.html" class="mobile-nav-link">My Dashboard</a>
+          <a href="signin.html" class="mobile-nav-link" data-auth-link>Sign In</a>
+          <a href="cart.html" class="mobile-nav-link" data-bag-count>Bag (0)</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <div class="container">
+          <span class="section-kicker">Bag &amp; Demo Checkout</span>
+          <h1>Your Shopping Bag</h1>
+          <p class="section-lead">
+            Selections persist in browser storage across refreshes. Demo Checkout generates a sample confirmation without collecting payment or personal information.
+          </p>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container" id="cart-mount"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-heading">Maison Sillage</div>
+            <p style="font-size:0.875rem;max-width:36ch;margin:0;">
+              Independent botanical parfumerie offering twelve small-batch fragrances in 50 ml and 100 ml flint glass flacons.
+            </p>
+          </div>
+          <div>
+            <div class="footer-heading">Boutique</div>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="shop.html">Shop All 12 Perfumes</a></li>
+              <li><a href="cart.html">Shopping Bag</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-heading">Demo Account</div>
+            <ul class="footer-links">
+              <li><a href="signin.html">Sign In (Demo Account)</a></li>
+              <li><a href="dashboard.html">My Dashboard</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Maison Sillage · Fictional Boutique Demonstration</span>
+          <span>All prices shown in EUR (€)</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/perfumes.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
