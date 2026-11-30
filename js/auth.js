@@ -1,88 +1,106 @@
-/* ==========================================================================
-   Maison Sillage — Demo Account Module (Client-Side Simulation Only)
-   --------------------------------------------------------------------------
-   Isolated authentication demo file so it can be replaced with a real
-   backend auth provider later without touching UI or catalogue code.
+window.MaisonAuth = (() => {
+  const endpoint = "https://nyc.cloud.appwrite.io/v1";
+  const projectId = "6b0d5a6c0014ebd126b8";
 
-   SECURITY NOTE:
-   - Never accept or verify real user passwords here.
-   - Never store passwords in localStorage or sessionStorage.
-   - Browser storage holds ONLY a non-sensitive demo session flag.
-   ========================================================================== */
+  let accountPromise;
 
-window.MaisonAuth = (function () {
-  const SESSION_KEY = "maison_sillage_demo_session";
+  function getAccountClient() {
+    if (!accountPromise) {
+      accountPromise = import("https://cdn.jsdelivr.net/npm/appwrite/+esm")
+        .then(({ Client, Account }) => {
+          const client = new Client()
+            .setEndpoint(endpoint)
+            .setProject(projectId);
 
-  // Single public fictional demo account displayed on signin.html
-  const DEMO_ACCOUNT = {
-    username: "claire.atelier",
-    password: "sillage-demo-2026",
-    profile: {
-      fullName: "Claire Beaumont",
-      handle: "claire.atelier",
-      memberTier: "Demo Collector Profile",
-      memberSince: "October 2024",
-      preferredFamilies: "Woody · Amber · Iris",
-      homeAtelier: "Paris — Rue des Francs-Bourgeois"
+          return new Account(client);
+        });
     }
-  };
 
-  function isSignedIn() {
+    return accountPromise;
+  }
+
+  async function getProfile() {
+    const account = await getAccountClient();
+
     try {
-      return window.localStorage.getItem(SESSION_KEY) === "active";
-    } catch (err) {
-      return false;
+      return await account.get();
+    } catch (error) {
+      if (error.code === 401) return null;
+      throw error;
     }
   }
 
-  function signIn(username, password) {
-    const cleanUser = String(username || "").trim();
-    const cleanPass = String(password || "");
+  async function isSignedIn() {
+    return Boolean(await getProfile());
+  }
 
-    if (cleanUser === DEMO_ACCOUNT.username && cleanPass === DEMO_ACCOUNT.password) {
+  async function signIn(email, password) {
+    const account = await getAccountClient();
+
+    await account.createEmailPasswordSession({
+      email: email.trim(),
+      password,
+    });
+  }
+
+  async function signOut() {
+    const account = await getAccountClient();
+    await account.deleteSession({ sessionId: "current" });
+    window.location.assign("index.html");
+  }
+
+  async function setupSignIn() {
+    const form = document.getElementById("signin-form");
+    if (!form) return;
+
+    const email = document.getElementById("signin-email");
+    const password = document.getElementById("signin-password");
+    const button = document.getElementById("signin-button");
+    const errorBox = document.getElementById("signin-error");
+
+    function showError(message) {
+      errorBox.textContent = message;
+      errorBox.hidden = !message;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      button.textContent = "Signing in…";
+      showError("");
+
       try {
-        window.localStorage.setItem(SESSION_KEY, "active");
-      } catch (err) {
-        // Ignore storage restrictions
+        await signIn(email.value, password.value);
+        window.location.assign("dashboard.html");
+      } catch (error) {
+        if (error.code === 401) {
+          showError("Check your email and password and try again.");
+        } else if (error.code === 429) {
+          showError("Too many attempts. Wait a moment and try again.");
+        } else {
+          showError("Sign-in is unavailable. Please try again.");
+        }
+
+        button.disabled = false;
+        button.textContent = "Sign In";
+      } finally {
+        password.value = "";
       }
-      return { ok: true };
-    }
+    });
 
-    return {
-      ok: false,
-      error: "Please enter the public demo username and password shown below."
-    };
-  }
-
-  function signOut() {
     try {
-      window.localStorage.removeItem(SESSION_KEY);
-    } catch (err) {
-      // Ignore storage restrictions
+      if (await isSignedIn()) {
+        window.location.replace("dashboard.html");
+        return;
+      }
+
+      button.disabled = false;
+    } catch {
+      showError("Could not connect to Appwrite. Reload the page and try again.");
     }
-    // Relative redirect works at root and under /maison-sillage/
-    window.location.href = "index.html";
   }
 
-  function getDemoCredentials() {
-    return {
-      username: DEMO_ACCOUNT.username,
-      password: DEMO_ACCOUNT.password
-    };
-  }
+  void setupSignIn();
 
-  function getDemoProfile() {
-    if (!isSignedIn()) {
-      return null;
-    }
-    return Object.assign({}, DEMO_ACCOUNT.profile);
-  }
-
-  return {
-    isSignedIn: isSignedIn,
-    signIn: signIn,
-    signOut: signOut,
-    getDemoCredentials: getDemoCredentials,
-    getDemoProfile: getDemoProfile
-  };
+  return { getProfile, isSignedIn, signIn, signOut };
 })();

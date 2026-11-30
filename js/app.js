@@ -71,6 +71,14 @@
     });
   }
 
+  async function signOut() {
+    try {
+      await window.MaisonAuth.signOut();
+    } catch {
+      window.alert("Could not sign out. Please try again.");
+    }
+  }
+
   function initGlobalHeader() {
     window.MaisonStore.syncHeader();
 
@@ -79,7 +87,7 @@
       const signOutTarget = event.target.closest('[data-action="signout"]');
       if (signOutTarget) {
         event.preventDefault();
-        window.MaisonAuth.signOut();
+        void signOut();
         return;
       }
 
@@ -495,54 +503,6 @@
     renderCart(null);
   }
 
-  /* ------------------------------------------------------------------------
-     5. Sign-In Page Controller (Demo Account)
-     ------------------------------------------------------------------------ */
-  function initSignInPage() {
-    const form = document.getElementById("demo-signin-form");
-    const usernameInput = document.getElementById("demo-username");
-    const passwordInput = document.getElementById("demo-password");
-    const errorBox = document.getElementById("signin-error");
-    const fillBtn = document.getElementById("fill-demo-credentials");
-    const credUserEl = document.getElementById("public-demo-user");
-    const credPassEl = document.getElementById("public-demo-pass");
-
-    if (!form || !usernameInput || !passwordInput) return;
-
-    const creds = window.MaisonAuth.getDemoCredentials();
-    if (credUserEl) credUserEl.textContent = creds.username;
-    if (credPassEl) credPassEl.textContent = creds.password;
-
-    if (window.MaisonAuth.isSignedIn()) {
-      window.location.href = "dashboard.html";
-      return;
-    }
-
-    if (fillBtn) {
-      fillBtn.addEventListener("click", function () {
-        usernameInput.value = creds.username;
-        passwordInput.value = creds.password;
-        if (errorBox) {
-          errorBox.hidden = true;
-        }
-      });
-    }
-
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      const result = window.MaisonAuth.signIn(usernameInput.value, passwordInput.value);
-      if (result.ok) {
-        window.location.href = "dashboard.html";
-      } else if (errorBox) {
-        errorBox.textContent = result.error;
-        errorBox.hidden = false;
-      }
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     6. Dashboard Page Controller (Demo Profile, Saved Perfumes, Sample Orders)
-     ------------------------------------------------------------------------ */
   function renderDashboardSaved() {
     const savedGrid = document.getElementById("dashboard-saved-grid");
     if (!savedGrid) return;
@@ -566,20 +526,29 @@
     attachImageFallbacks(savedGrid);
   }
 
-  function initDashboardPage() {
+  async function initDashboardPage() {
     const signedOutView = document.getElementById("dashboard-signed-out");
     const signedInView = document.getElementById("dashboard-signed-in");
     if (!signedOutView || !signedInView) return;
 
-    const profile = window.MaisonAuth.getDemoProfile();
-    if (!profile) {
-      signedOutView.hidden = false;
-      signedInView.hidden = true;
+    signedInView.hidden = true;
+    signedOutView.hidden = true;
+
+    let account;
+    try {
+      account = await window.MaisonAuth.getProfile();
+    } catch {
+      const message = document.createElement("p");
+      message.setAttribute("role", "alert");
+      message.textContent = "Could not verify your session. Please reload the page.";
+      signedInView.before(message);
       return;
     }
 
-    signedOutView.hidden = true;
-    signedInView.hidden = false;
+    if (!account) {
+      signedOutView.hidden = false;
+      return;
+    }
 
     const nameEl = document.getElementById("profile-name");
     const handleEl = document.getElementById("profile-handle");
@@ -587,16 +556,25 @@
     const familiesEl = document.getElementById("profile-families");
     const atelierEl = document.getElementById("profile-atelier");
 
-    if (nameEl) nameEl.textContent = profile.fullName;
-    if (handleEl) handleEl.textContent = profile.handle;
-    if (sinceEl) sinceEl.textContent = profile.memberSince;
-    if (familiesEl) familiesEl.textContent = profile.preferredFamilies;
-    if (atelierEl) atelierEl.textContent = profile.homeAtelier;
+    if (nameEl) nameEl.textContent = account.name || account.email;
+    if (handleEl) handleEl.textContent = account.email;
+    if (sinceEl) {
+      sinceEl.textContent = account.$createdAt
+        ? new Date(account.$createdAt).toLocaleDateString("en-IE", {
+            month: "long",
+            year: "numeric"
+          })
+        : "—";
+    }
+    if (familiesEl) familiesEl.textContent = "—";
+    if (atelierEl) atelierEl.textContent = "—";
 
     const signOutBtn = document.getElementById("dashboard-signout-btn");
     if (signOutBtn) {
-      signOutBtn.addEventListener("click", function () {
-        window.MaisonAuth.signOut();
+      signOutBtn.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        void signOut();
       });
     }
 
@@ -638,6 +616,8 @@
         }).join("");
       }
     }
+
+    signedInView.hidden = false;
   }
 
   /* ------------------------------------------------------------------------
@@ -651,7 +631,6 @@
     else if (page === "shop") initShopPage();
     else if (page === "product") initProductPage();
     else if (page === "cart") initCartPage();
-    else if (page === "signin") initSignInPage();
-    else if (page === "dashboard") initDashboardPage();
+    else if (page === "dashboard") void initDashboardPage();
   });
 })();

@@ -1,8 +1,3 @@
-/* ==========================================================================
-   Maison Sillage — Browser Storage & Shared Store Utilities
-   Stores only non-sensitive demo state: cart items, favourites, sample orders.
-   ========================================================================== */
-
 window.MaisonStore = (function () {
   const CART_KEY = "maison_sillage_cart";
   const FAVS_KEY = "maison_sillage_favourites";
@@ -12,9 +7,8 @@ window.MaisonStore = (function () {
   function readJson(key, fallback) {
     try {
       const raw = window.localStorage.getItem(key);
-      if (!raw) return fallback;
-      return JSON.parse(raw);
-    } catch (err) {
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
       return fallback;
     }
   }
@@ -22,8 +16,8 @@ window.MaisonStore = (function () {
   function writeJson(key, value) {
     try {
       window.localStorage.setItem(key, JSON.stringify(value));
-    } catch (err) {
-      // Ignore quota/storage errors
+    } catch {
+      // Keep the page usable if browser storage is unavailable.
     }
   }
 
@@ -32,10 +26,11 @@ window.MaisonStore = (function () {
       if (window.localStorage.getItem(SEEDED_KEY) === "1") {
         return;
       }
-      // Pre-populate non-sensitive demo favourites and 1 sample order for dashboard clarity
+
       if (!window.localStorage.getItem(FAVS_KEY)) {
         writeJson(FAVS_KEY, ["santal-cendre", "iris-poudre"]);
       }
+
       if (!window.localStorage.getItem(ORDERS_KEY)) {
         writeJson(ORDERS_KEY, [
           {
@@ -43,22 +38,38 @@ window.MaisonStore = (function () {
             date: "14 October 2026",
             status: "Sample Order Delivered",
             items: [
-              { id: "ambre-fumee", name: "Ambre Fumée", size: "50 ml", price: 210, quantity: 1 },
-              { id: "neroli-matin", name: "Néroli Matin", size: "100 ml", price: 185, quantity: 1 }
+              {
+                id: "ambre-fumee",
+                name: "Ambre Fumée",
+                size: "50 ml",
+                price: 210,
+                quantity: 1
+              },
+              {
+                id: "neroli-matin",
+                name: "Néroli Matin",
+                size: "100 ml",
+                price: 185,
+                quantity: 1
+              }
             ],
             total: 395
           }
         ]);
       }
+
       window.localStorage.setItem(SEEDED_KEY, "1");
-    } catch (err) {
-      // Ignore storage errors
+    } catch {
+      // The sample data is optional when browser storage is unavailable.
     }
   }
 
   function formatEuro(amount) {
     const num = Number(amount) || 0;
-    return "€" + num.toLocaleString("en-IE", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+    return "€" + num.toLocaleString("en-IE", {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0
+    });
   }
 
   function getPerfumeById(id) {
@@ -68,10 +79,10 @@ window.MaisonStore = (function () {
     }) || null;
   }
 
-  // Cart operations
   function getCart() {
     const raw = readJson(CART_KEY, []);
     if (!Array.isArray(raw)) return [];
+
     return raw.filter(function (entry) {
       return entry && entry.id && Number(entry.quantity) > 0 && getPerfumeById(entry.id);
     });
@@ -79,7 +90,7 @@ window.MaisonStore = (function () {
 
   function saveCart(cart) {
     writeJson(CART_KEY, cart);
-    syncHeader();
+    syncBagCount();
   }
 
   function addToCart(perfumeId, quantity) {
@@ -106,6 +117,7 @@ window.MaisonStore = (function () {
   function updateCartQuantity(perfumeId, nextQty) {
     const qty = parseInt(nextQty, 10);
     let cart = getCart();
+
     if (!qty || qty <= 0) {
       cart = cart.filter(function (item) {
         return item.id !== perfumeId;
@@ -118,6 +130,7 @@ window.MaisonStore = (function () {
         return item;
       });
     }
+
     saveCart(cart);
   }
 
@@ -125,6 +138,7 @@ window.MaisonStore = (function () {
     const cart = getCart().filter(function (item) {
       return item.id !== perfumeId;
     });
+
     saveCart(cart);
   }
 
@@ -140,16 +154,16 @@ window.MaisonStore = (function () {
 
   function getCartTotal() {
     return getCart().reduce(function (sum, item) {
-      const p = getPerfumeById(item.id);
-      return sum + (p ? p.price * item.quantity : 0);
+      const perfume = getPerfumeById(item.id);
+      return sum + (perfume ? perfume.price * item.quantity : 0);
     }, 0);
   }
 
-  // Favourites operations
   function getFavourites() {
     ensureDemoSeed();
     const favs = readJson(FAVS_KEY, []);
     if (!Array.isArray(favs)) return [];
+
     return favs.filter(function (id) {
       return Boolean(getPerfumeById(id));
     });
@@ -162,23 +176,23 @@ window.MaisonStore = (function () {
   function toggleFavourite(perfumeId) {
     const perfume = getPerfumeById(perfumeId);
     if (!perfume) return false;
-    const favs = getFavourites();
-    const idx = favs.indexOf(perfumeId);
-    let added = false;
 
-    if (idx === -1) {
+    const favs = getFavourites();
+    const index = favs.indexOf(perfumeId);
+    const added = index === -1;
+
+    if (added) {
       favs.push(perfumeId);
-      added = true;
       showToast("Saved " + perfume.name + " to demo favourites.");
     } else {
-      favs.splice(idx, 1);
+      favs.splice(index, 1);
       showToast("Removed " + perfume.name + " from saved perfumes.");
     }
+
     writeJson(FAVS_KEY, favs);
     return added;
   }
 
-  // Sample Orders operations
   function getSampleOrders() {
     ensureDemoSeed();
     const orders = readJson(ORDERS_KEY, []);
@@ -190,12 +204,13 @@ window.MaisonStore = (function () {
     if (cart.length === 0) return null;
 
     const lineItems = cart.map(function (entry) {
-      const p = getPerfumeById(entry.id);
+      const perfume = getPerfumeById(entry.id);
+
       return {
-        id: p.id,
-        name: p.name,
-        size: p.size,
-        price: p.price,
+        id: perfume.id,
+        name: perfume.name,
+        size: perfume.size,
+        price: perfume.price,
         quantity: entry.quantity
       };
     });
@@ -223,20 +238,30 @@ window.MaisonStore = (function () {
     existing.unshift(order);
     writeJson(ORDERS_KEY, existing);
     clearCart();
+
     return order;
   }
 
-  // Header & Toast UI helpers
-  function syncHeader() {
+  function syncBagCount() {
     const count = getCartCount();
-    const bagBadges = document.querySelectorAll("[data-bag-count]");
-    bagBadges.forEach(function (el) {
+
+    document.querySelectorAll("[data-bag-count]").forEach(function (el) {
       el.textContent = "Bag (" + count + ")";
     });
+  }
 
-    const signedIn = window.MaisonAuth && window.MaisonAuth.isSignedIn();
-    const authLinks = document.querySelectorAll("[data-auth-link]");
-    authLinks.forEach(function (el) {
+  async function syncHeader() {
+    syncBagCount();
+
+    let signedIn = false;
+
+    try {
+      signedIn = Boolean(await window.MaisonAuth?.isSignedIn());
+    } catch {
+      signedIn = false;
+    }
+
+    document.querySelectorAll("[data-auth-link]").forEach(function (el) {
       if (signedIn) {
         el.textContent = "Sign Out";
         el.setAttribute("href", "#signout");
@@ -250,8 +275,10 @@ window.MaisonStore = (function () {
   }
 
   let toastTimer = null;
+
   function showToast(message) {
     let region = document.getElementById("toast-region");
+
     if (!region) {
       region = document.createElement("div");
       region.id = "toast-region";
@@ -260,7 +287,8 @@ window.MaisonStore = (function () {
       document.body.appendChild(region);
     }
 
-    region.innerHTML = "";
+    region.replaceChildren();
+
     const msgEl = document.createElement("div");
     msgEl.className = "toast-message";
     msgEl.textContent = message;
@@ -273,27 +301,28 @@ window.MaisonStore = (function () {
     if (toastTimer) {
       window.clearTimeout(toastTimer);
     }
+
     toastTimer = window.setTimeout(function () {
       msgEl.classList.remove("is-visible");
     }, 2600);
   }
 
   return {
-    formatEuro: formatEuro,
-    getPerfumeById: getPerfumeById,
-    getCart: getCart,
-    addToCart: addToCart,
-    updateCartQuantity: updateCartQuantity,
-    removeFromCart: removeFromCart,
-    clearCart: clearCart,
-    getCartCount: getCartCount,
-    getCartTotal: getCartTotal,
-    getFavourites: getFavourites,
-    isFavourite: isFavourite,
-    toggleFavourite: toggleFavourite,
-    getSampleOrders: getSampleOrders,
-    createDemoOrder: createDemoOrder,
-    syncHeader: syncHeader,
-    showToast: showToast
+    formatEuro,
+    getPerfumeById,
+    getCart,
+    addToCart,
+    updateCartQuantity,
+    removeFromCart,
+    clearCart,
+    getCartCount,
+    getCartTotal,
+    getFavourites,
+    isFavourite,
+    toggleFavourite,
+    getSampleOrders,
+    createDemoOrder,
+    syncHeader,
+    showToast
   };
 })();

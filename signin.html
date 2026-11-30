@@ -3,13 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Demo Account Sign In — Maison Sillage</title>
-    <meta
-      name="description"
-      content="Sign in with the public fictional Maison Sillage demo account to view saved fragrances and sample order history."
-    />
+    <title>Sign In — Maison Sillage</title>
+    <meta name="description" content="Sign in to your Maison Sillage account." />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
+
   <body data-page="signin">
     <header class="site-header">
       <div class="container header-inner">
@@ -42,74 +40,59 @@
           <a href="index.html" class="mobile-nav-link">Home</a>
           <a href="shop.html" class="mobile-nav-link">Shop</a>
           <a href="dashboard.html" class="mobile-nav-link">My Dashboard</a>
-          <a href="signin.html" class="mobile-nav-link" data-auth-link>Sign In</a>
+          <a href="signin.html" class="mobile-nav-link" data-auth-link aria-current="page">Sign In</a>
           <a href="cart.html" class="mobile-nav-link" data-bag-count>Bag (0)</a>
         </nav>
       </div>
     </header>
 
     <main>
-      <section class="section">
+      <section class="section" aria-labelledby="signin-heading">
         <div class="container">
           <div class="auth-wrap">
             <div class="auth-card">
-              <span class="section-kicker">Demo Account</span>
-              <h1 style="font-size:2rem;margin-bottom:0.6rem;">Sign in to My Dashboard</h1>
-              <p style="font-size:0.9375rem;margin-bottom:1.5rem;">
-                This is a client-side <strong>Demo account</strong> preview. Please use the public fictional credentials below rather than a real personal password.
-              </p>
+              <h1 id="signin-heading" style="font-size:2rem;margin-bottom:0.6rem;">
+                Sign in to My Dashboard
+              </h1>
 
               <div id="signin-error" class="alert-box alert-error" hidden role="alert"></div>
 
-              <form id="demo-signin-form" novalidate>
+              <form id="signin-form" method="post">
                 <div class="form-field">
-                  <label for="demo-username">Demo Username</label>
+                  <label for="signin-email">Email</label>
                   <input
-                    type="text"
-                    id="demo-username"
-                    name="username"
+                    id="signin-email"
+                    name="email"
+                    type="email"
                     class="input-control"
-                    autocomplete="off"
-                    placeholder="claire.atelier"
+                    autocomplete="username"
+                    autocapitalize="none"
                     required
                   />
                 </div>
 
                 <div class="form-field">
-                  <label for="demo-password">Demo Password</label>
+                  <label for="signin-password">Password</label>
                   <input
-                    type="password"
-                    id="demo-password"
+                    id="signin-password"
                     name="password"
+                    type="password"
                     class="input-control"
-                    autocomplete="off"
-                    placeholder="Enter public demo password"
+                    autocomplete="current-password"
                     required
                   />
                 </div>
 
-                <div style="display:grid;gap:0.75rem;margin-top:1.35rem;">
-                  <button type="submit" class="btn btn-primary">Sign In with Demo Account</button>
-                  <button type="button" class="btn btn-secondary" id="fill-demo-credentials">
-                    Use Public Demo Credentials
+                <div style="display:grid;margin-top:1.35rem;">
+                  <button id="signin-button" type="submit" class="btn btn-primary" disabled>
+                    Sign In
                   </button>
                 </div>
               </form>
 
-              <div class="credentials-box">
-                <strong style="display:block;margin-bottom:0.45rem;">Public Demo Account Details</strong>
-                <div class="credentials-row">
-                  <span>Username</span>
-                  <code id="public-demo-user">claire.atelier</code>
-                </div>
-                <div class="credentials-row">
-                  <span>Password</span>
-                  <code id="public-demo-pass">sillage-demo-2026</code>
-                </div>
-                <p style="font-size:0.8125rem;margin:0.75rem 0 0;color:var(--text-muted);">
-                  Passwords are never saved to browser storage. Only a non-sensitive demo session flag, saved perfumes, cart items, and sample orders are stored locally.
-                </p>
-              </div>
+              <noscript>
+                <p>Enable JavaScript to sign in.</p>
+              </noscript>
             </div>
           </div>
         </div>
@@ -125,6 +108,7 @@
               Independent botanical parfumerie offering twelve small-batch fragrances in 50 ml and 100 ml flint glass flacons.
             </p>
           </div>
+
           <div>
             <div class="footer-heading">Boutique</div>
             <ul class="footer-links">
@@ -133,14 +117,16 @@
               <li><a href="cart.html">Shopping Bag</a></li>
             </ul>
           </div>
+
           <div>
-            <div class="footer-heading">Demo Account</div>
+            <div class="footer-heading">Account</div>
             <ul class="footer-links">
-              <li><a href="signin.html">Sign In (Demo Account)</a></li>
+              <li><a href="signin.html">Sign In</a></li>
               <li><a href="dashboard.html">My Dashboard</a></li>
             </ul>
           </div>
         </div>
+
         <div class="footer-bottom">
           <span>Maison Sillage · Fictional Boutique Demonstration</span>
           <span>All prices shown in EUR (€)</span>
