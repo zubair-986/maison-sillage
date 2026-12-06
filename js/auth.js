@@ -1,21 +1,27 @@
 window.MaisonAuth = (() => {
-  const endpoint = "https://nyc.cloud.appwrite.io/v1";
-  const projectId = "6b0d5a6c0014ebd126b8";
+  const APPWRITE_ENDPOINT = "https://nyc.cloud.appwrite.io/v1";
+  const APPWRITE_PROJECT_ID = "6b0d5a6c0014ebd126b8";
+  const APPWRITE_SDK_URL = "https://cdn.jsdelivr.net/npm/appwrite/+esm";
+
+  const signInErrors = new Map([
+    [401, "Check your email and password and try again."],
+    [429, "Too many attempts. Wait a moment and try again."],
+  ]);
 
   let accountPromise;
 
+  async function createAccountClient() {
+    const { Client, Account } = await import(APPWRITE_SDK_URL);
+    const client = new Client();
+
+    client.setEndpoint(APPWRITE_ENDPOINT);
+    client.setProject(APPWRITE_PROJECT_ID);
+
+    return new Account(client);
+  }
+
   function getAccountClient() {
-    if (!accountPromise) {
-      accountPromise = import("https://cdn.jsdelivr.net/npm/appwrite/+esm")
-        .then(({ Client, Account }) => {
-          const client = new Client()
-            .setEndpoint(endpoint)
-            .setProject(projectId);
-
-          return new Account(client);
-        });
-    }
-
+    accountPromise ??= createAccountClient();
     return accountPromise;
   }
 
@@ -25,7 +31,10 @@ window.MaisonAuth = (() => {
     try {
       return await account.get();
     } catch (error) {
-      if (error.code === 401) return null;
+      if (error?.code === 401) {
+        return null;
+      }
+
       throw error;
     }
   }
@@ -45,6 +54,7 @@ window.MaisonAuth = (() => {
 
   async function signOut() {
     const account = await getAccountClient();
+
     await account.deleteSession({ sessionId: "current" });
     window.location.assign("index.html");
   }
@@ -53,50 +63,51 @@ window.MaisonAuth = (() => {
     const form = document.getElementById("signin-form");
     if (!form) return;
 
-    const email = document.getElementById("signin-email");
-    const password = document.getElementById("signin-password");
-    const button = document.getElementById("signin-button");
+    const emailInput = document.getElementById("signin-email");
+    const passwordInput = document.getElementById("signin-password");
+    const submitButton = document.getElementById("signin-button");
     const errorBox = document.getElementById("signin-error");
 
-    function showError(message) {
+    function setError(message = "") {
       errorBox.textContent = message;
-      errorBox.hidden = !message;
+      errorBox.hidden = message === "";
     }
 
-    form.addEventListener("submit", async (event) => {
+    async function handleSubmit(event) {
       event.preventDefault();
-      button.disabled = true;
-      button.textContent = "Signing in…";
-      showError("");
+
+      if (submitButton.disabled) return;
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Signing in…";
+      setError();
 
       try {
-        await signIn(email.value, password.value);
+        await signIn(emailInput.value, passwordInput.value);
         window.location.assign("dashboard.html");
       } catch (error) {
-        if (error.code === 401) {
-          showError("Check your email and password and try again.");
-        } else if (error.code === 429) {
-          showError("Too many attempts. Wait a moment and try again.");
-        } else {
-          showError("Sign-in is unavailable. Please try again.");
-        }
+        const message =
+          signInErrors.get(error?.code) ??
+          "Sign-in is unavailable. Please try again.";
 
-        button.disabled = false;
-        button.textContent = "Sign In";
+        setError(message);
+        submitButton.textContent = "Sign In";
+        submitButton.disabled = false;
       } finally {
-        password.value = "";
+        passwordInput.value = "";
       }
-    });
+    }
+
+    form.addEventListener("submit", handleSubmit);
 
     try {
       if (await isSignedIn()) {
         window.location.replace("dashboard.html");
-        return;
+      } else {
+        submitButton.disabled = false;
       }
-
-      button.disabled = false;
     } catch {
-      showError("Could not connect to Appwrite. Reload the page and try again.");
+      setError("Could not connect to Appwrite. Reload the page and try again.");
     }
   }
 
