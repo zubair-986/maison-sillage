@@ -1,99 +1,99 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sign in to your Maison Sillage account.">
     <title>Sign In — Maison Sillage</title>
-    <meta name="description" content="Sign in to your Maison Sillage account." />
-    <link rel="stylesheet" href="css/styles.css" />
+    <link href="css/styles.css" rel="stylesheet">
   </head>
 
   <body data-page="signin">
     <header class="site-header">
       <div class="container header-inner">
-        <a href="index.html" class="brand-wordmark">Maison Sillage</a>
+        <a class="brand-wordmark" href="index.html">Maison Sillage</a>
 
-        <nav class="primary-nav" aria-label="Primary">
-          <a href="index.html" class="nav-link">Home</a>
-          <a href="shop.html" class="nav-link">Shop</a>
-          <a href="dashboard.html" class="nav-link">My Dashboard</a>
-          <a href="signin.html" class="nav-link" data-auth-link aria-current="page">Sign In</a>
+        <nav aria-label="Primary" class="primary-nav">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="shop.html">Shop</a>
+          <a class="nav-link" href="dashboard.html">My Dashboard</a>
+          <a class="nav-link" href="signin.html" aria-current="page" data-auth-link>
+            Sign In
+          </a>
         </nav>
 
         <div class="header-actions">
-          <a href="cart.html" class="bag-button tabular-nums" data-bag-count>Bag (0)</a>
+          <a class="bag-button tabular-nums" href="cart.html" data-bag-count>Bag (0)</a>
           <button
-            type="button"
-            class="menu-toggle"
             id="mobile-menu-toggle"
-            aria-expanded="false"
-            aria-controls="mobile-drawer"
+            class="menu-toggle"
+            type="button"
             aria-label="Open navigation menu"
-          >
-            Menu
-          </button>
+            aria-controls="mobile-drawer"
+            aria-expanded="false"
+          >Menu</button>
         </div>
       </div>
 
-      <div class="mobile-drawer" id="mobile-drawer">
-        <nav class="mobile-nav-list" aria-label="Mobile">
-          <a href="index.html" class="mobile-nav-link">Home</a>
-          <a href="shop.html" class="mobile-nav-link">Shop</a>
-          <a href="dashboard.html" class="mobile-nav-link">My Dashboard</a>
-          <a href="signin.html" class="mobile-nav-link" data-auth-link aria-current="page">Sign In</a>
-          <a href="cart.html" class="mobile-nav-link" data-bag-count>Bag (0)</a>
+      <div id="mobile-drawer" class="mobile-drawer">
+        <nav aria-label="Mobile" class="mobile-nav-list">
+          <a class="mobile-nav-link" href="index.html">Home</a>
+          <a class="mobile-nav-link" href="shop.html">Shop</a>
+          <a class="mobile-nav-link" href="dashboard.html">My Dashboard</a>
+          <a class="mobile-nav-link" href="signin.html" aria-current="page" data-auth-link>
+            Sign In
+          </a>
+          <a class="mobile-nav-link" href="cart.html" data-bag-count>Bag (0)</a>
         </nav>
       </div>
     </header>
 
     <main>
-      <section class="section" aria-labelledby="signin-heading">
+      <section aria-labelledby="signin-heading" class="section">
         <div class="container">
           <div class="auth-wrap">
-            <div class="auth-card">
-              <h1 id="signin-heading" style="font-size:2rem;margin-bottom:0.6rem;">
+            <article class="auth-card" aria-labelledby="signin-heading">
+              <h1 id="signin-heading" style="font-size: 2rem; margin-bottom: 0.6rem;">
                 Sign in to My Dashboard
               </h1>
 
-              <div id="signin-error" class="alert-box alert-error" hidden role="alert"></div>
+              <div role="alert" id="signin-error" class="alert-box alert-error" hidden></div>
 
-              <form id="signin-form" method="post">
+              <form method="post" id="signin-form">
                 <div class="form-field">
                   <label for="signin-email">Email</label>
                   <input
+                    class="input-control"
                     id="signin-email"
                     name="email"
                     type="email"
-                    class="input-control"
                     autocomplete="username"
                     autocapitalize="none"
                     required
-                  />
+                  >
                 </div>
 
                 <div class="form-field">
                   <label for="signin-password">Password</label>
                   <input
+                    class="input-control"
                     id="signin-password"
                     name="password"
                     type="password"
-                    class="input-control"
                     autocomplete="current-password"
                     required
-                  />
+                  >
                 </div>
 
-                <div style="display:grid;margin-top:1.35rem;">
-                  <button id="signin-button" type="submit" class="btn btn-primary" disabled>
+                <div style="display: grid; margin-top: 1.35rem;">
+                  <button class="btn btn-primary" id="signin-button" type="submit" disabled>
                     Sign In
                   </button>
                 </div>
               </form>
 
-              <noscript>
-                <p>Enable JavaScript to sign in.</p>
-              </noscript>
-            </div>
+              <noscript><p>Enable JavaScript to sign in.</p></noscript>
+            </article>
           </div>
         </div>
       </section>
@@ -104,27 +104,28 @@
         <div class="footer-grid">
           <div>
             <div class="footer-heading">Maison Sillage</div>
-            <p style="font-size:0.875rem;max-width:36ch;margin:0;">
-              Independent botanical parfumerie offering twelve small-batch fragrances in 50 ml and 100 ml flint glass flacons.
+            <p style="font-size: 0.875rem; max-width: 36ch; margin: 0;">
+              Independent botanical parfumerie offering twelve small-batch fragrances in
+              50 ml and 100 ml flint glass flacons.
             </p>
           </div>
 
-          <div>
-            <div class="footer-heading">Boutique</div>
+          <nav aria-labelledby="footer-boutique">
+            <div id="footer-boutique" class="footer-heading">Boutique</div>
             <ul class="footer-links">
               <li><a href="index.html">Home</a></li>
               <li><a href="shop.html">Shop All 12 Perfumes</a></li>
               <li><a href="cart.html">Shopping Bag</a></li>
             </ul>
-          </div>
+          </nav>
 
-          <div>
-            <div class="footer-heading">Account</div>
+          <nav aria-labelledby="footer-account">
+            <div id="footer-account" class="footer-heading">Account</div>
             <ul class="footer-links">
               <li><a href="signin.html">Sign In</a></li>
               <li><a href="dashboard.html">My Dashboard</a></li>
             </ul>
-          </div>
+          </nav>
         </div>
 
         <div class="footer-bottom">
