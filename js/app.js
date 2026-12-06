@@ -52,7 +52,7 @@
       "</article>"
     );
   }
-
+          
   function attachImageFallbacks(container) {
     const imgs = (container || document).querySelectorAll("img[data-fallback-name]");
     imgs.forEach(function (img) {
@@ -78,7 +78,7 @@
       window.alert("Could not sign out. Please try again.");
     }
   }
-
+        
   function initGlobalHeader() {
     window.MaisonStore.syncHeader();
 
